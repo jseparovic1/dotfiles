@@ -17,6 +17,11 @@ COMPLETION_WAITING_DOTS="true"
 plugins=(git)                      # must be set before sourcing oh-my-zsh
 source "$ZSH/oh-my-zsh.sh"
 
+# Separate command history for the "imofix-prod" tmux session
+if [ -n "$TMUX" ] && [ "$(tmux display-message -p '#S')" = "imofix-prod" ]; then
+	HISTFILE="$HOME/.zsh_history_imofix_prod"
+fi
+
 # zsh-autosuggestions (installed via brew)
 if [ -n "$HOMEBREW_PREFIX" ] && [ -f "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]; then
 	source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
